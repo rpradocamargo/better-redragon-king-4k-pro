@@ -8,8 +8,8 @@
 param(
     [Parameter(Mandatory)] [string] $ExeDir,
     [Parameter(Mandatory)] [string] $Out,
-    [string] $IdentityName = $(if ($env:MSIX_IDENTITY_NAME) { $env:MSIX_IDENTITY_NAME } else { 'rpradocamargo.BetterRedragonKing4KPro' }),
-    [string] $Publisher = $(if ($env:MSIX_PUBLISHER) { $env:MSIX_PUBLISHER } else { 'CN=rpradocamargo' }),
+    [string] $IdentityName = $(if ($env:MSIX_IDENTITY_NAME) { $env:MSIX_IDENTITY_NAME } else { 'rpradocamargo.BetterRedragonKingPro4K' }),
+    [string] $Publisher = $(if ($env:MSIX_PUBLISHER) { $env:MSIX_PUBLISHER } else { 'CN=8BA606C9-3A23-4E80-B2BB-2011EB575C55' }),
     [string] $PublisherDisplay = $(if ($env:MSIX_PUBLISHER_DISPLAY) { $env:MSIX_PUBLISHER_DISPLAY } else { 'rpradocamargo' }),
     [string] $MakeAppx
 )

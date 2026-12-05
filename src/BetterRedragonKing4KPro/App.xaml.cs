@@ -51,7 +51,7 @@ namespace BetterRedragonKing4KPro
                 try { using (var ev = EventWaitHandle.OpenExisting(QuitEventName)) ev.Set(); } catch { }
                 try { first = _mutex.WaitOne(TimeSpan.FromSeconds(6)); } catch (AbandonedMutexException) { first = true; }
             }
-            if (!first)
+            if (!first && !screenshot)
             {
                 // Already running: ask that instance to show its window.
                 try { using (var ev = EventWaitHandle.OpenExisting(ShowEventName)) ev.Set(); } catch { }
@@ -179,7 +179,7 @@ namespace BetterRedragonKing4KPro
             var rtb = new System.Windows.Media.Imaging.RenderTargetBitmap(w, h, dpi.PixelsPerInchX, dpi.PixelsPerInchY, System.Windows.Media.PixelFormats.Pbgra32);
             var dv = new System.Windows.Media.DrawingVisual();
             using (var dc = dv.RenderOpen())
-                dc.DrawRectangle(new System.Windows.Media.VisualBrush(el) { Viewbox = new System.Windows.Rect(0, 0, el.ActualWidth, el.ActualHeight), ViewboxUnits = System.Windows.Media.BrushMappingMode.Absolute }, null, new System.Windows.Rect(m.Left, m.Top, el.ActualWidth, el.ActualHeight));
+                dc.DrawRectangle((m.Left > 0 ? new System.Windows.Media.VisualBrush(el) : new System.Windows.Media.VisualBrush(el) { Viewbox = new System.Windows.Rect(0, 0, el.ActualWidth, el.ActualHeight), ViewboxUnits = System.Windows.Media.BrushMappingMode.Absolute }), null, new System.Windows.Rect(m.Left, m.Top, el.ActualWidth, el.ActualHeight));
             rtb.Render(dv);
             var enc = new System.Windows.Media.Imaging.PngBitmapEncoder();
             enc.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(rtb));

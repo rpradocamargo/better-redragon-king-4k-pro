@@ -36,7 +36,7 @@ namespace BetterRedragonKing4KPro.Core
 
         public TrayIcon()
         {
-            _icon = new NotifyIcon { Text = "Better Redragon King 4K Pro", Visible = false };
+            _icon = new NotifyIcon { Text = "Better Redragon King Pro 4K", Visible = false };
             var menu = new ContextMenuStrip { Renderer = new MenuRenderer(true), ShowImageMargin = false, ShowCheckMargin = true, Font = new Font("Segoe UI", 9.5f) };
             menu.Items.Add("Open Better Redragon", null, (s, e) => OpenRequested?.Invoke());
             menu.Items.Add("Refresh now", null, (s, e) => RefreshRequested?.Invoke());

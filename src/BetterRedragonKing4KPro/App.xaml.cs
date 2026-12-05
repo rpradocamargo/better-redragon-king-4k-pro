@@ -64,7 +64,7 @@ namespace BetterRedragonKing4KPro
             if (Has("uninstall") && !packaged)
             {
                 Installer.Uninstall();
-                System.Windows.MessageBox.Show("Better Redragon King 4K Pro Software was removed. Your mouse keeps every setting in its own memory.", Installer.AppName,
+                System.Windows.MessageBox.Show("Better Redragon King Pro 4K Software was removed. Your mouse keeps every setting in its own memory.", Installer.AppName,
                     MessageBoxButton.OK, MessageBoxImage.Information);
                 Shutdown();
                 return;

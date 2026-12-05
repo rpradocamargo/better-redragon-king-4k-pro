@@ -11,7 +11,7 @@
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Version>1.4.0</Version>
-    <Product>Better Redragon King 4K Pro Software</Product>
+    <Product>Better Redragon King Pro 4K Software</Product>
     <Description>Lightweight open-source control app for the Redragon K1ng M916 Pro 4K</Description>
     <Copyright>MIT License</Copyright>
     <PlatformTarget>AnyCPU</PlatformTarget>

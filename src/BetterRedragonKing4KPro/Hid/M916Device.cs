@@ -4,7 +4,7 @@ using System.Diagnostics;
 using System.Linq;
 using System.Threading;
 
-namespace OpenMouseM916.Hid
+namespace BetterRedragonKing4KPro.Hid
 {
     public enum ConnectionKind { Wired, Wireless }
 

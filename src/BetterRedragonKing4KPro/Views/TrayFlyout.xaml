@@ -1,7 +1,7 @@
-<Window x:Class="OpenMouseM916.Views.TrayFlyout"
+<Window x:Class="BetterRedragonKing4KPro.Views.TrayFlyout"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="OpenMouse M916" Width="384" SizeToContent="Height"
+        Title="Better Redragon" Width="384" SizeToContent="Height"
         WindowStyle="None" AllowsTransparency="True" Background="Transparent"
         ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True"
         FontFamily="{StaticResource UiFont}" Foreground="{StaticResource Text}"
@@ -16,7 +16,7 @@
             <Grid>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <Ellipse Width="8" Height="8" Fill="{Binding StatusColor}" VerticalAlignment="Center"/>
-                    <TextBlock Text="OpenMouse" FontWeight="SemiBold" FontSize="15" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="Better Redragon" FontWeight="SemiBold" FontSize="15" Margin="10,0,0,0" VerticalAlignment="Center"/>
                     <TextBlock Text="{Binding Version}" Foreground="{StaticResource Muted}" FontSize="12" Margin="8,1,0,0" VerticalAlignment="Center"/>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
@@ -101,7 +101,7 @@
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-                <Button Style="{StaticResource WhiteButton}" Content="Open OpenMouse" Click="OnOpen" Padding="14,9"/>
+                <Button Style="{StaticResource WhiteButton}" Content="Open Better Redragon" Click="OnOpen" Padding="14,9"/>
                 <Button Grid.Column="1" Style="{StaticResource GhostButton}" Content="Refresh" Margin="8,0,0,0" Command="{Binding RefreshCommand}"/>
                 <Button Grid.Column="2" Style="{StaticResource GhostButton}" Content="Quit" Margin="8,0,0,0" Click="OnQuit"/>
             </Grid>

@@ -6,7 +6,7 @@ using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-namespace OpenMouseM916.Core
+namespace BetterRedragonKing4KPro.Core
 {
     /// <summary>Notification-area icon that draws the live battery level.</summary>
     public sealed class TrayIcon : IDisposable
@@ -25,9 +25,9 @@ namespace OpenMouseM916.Core
 
         public TrayIcon()
         {
-            _icon = new NotifyIcon { Text = "OpenMouse M916", Visible = false };
+            _icon = new NotifyIcon { Text = "Better Redragon King 4K Pro", Visible = false };
             var menu = new ContextMenuStrip { Renderer = new DarkMenuRenderer(), ShowImageMargin = false, ShowCheckMargin = true, Font = new Font("Segoe UI", 9.5f) };
-            menu.Items.Add("Open OpenMouse", null, (s, e) => OpenRequested?.Invoke());
+            menu.Items.Add("Open Better Redragon", null, (s, e) => OpenRequested?.Invoke());
             menu.Items.Add("Refresh now", null, (s, e) => RefreshRequested?.Invoke());
             var autostart = new ToolStripMenuItem("Start with Windows") { CheckOnClick = true };
             autostart.Click += (s, e) => { try { AppSettings.StartWithWindows = autostart.Checked; } catch { } };
@@ -68,7 +68,7 @@ namespace OpenMouseM916.Core
                     break;
                 case LinkStatus.Asleep: tip = $"M916 Pro 4K · asleep{(pct.HasValue ? $" · last {pct}%" : "")}"; break;
                 case LinkStatus.Disconnected: tip = "M916 Pro 4K · not connected"; break;
-                default: tip = "OpenMouse M916 · searching…"; break;
+                default: tip = "Better Redragon · searching…"; break;
             }
             _icon.Text = tip.Length > 63 ? tip.Substring(0, 63) : tip;
             if (key == _lastKey) return;
@@ -208,7 +208,7 @@ namespace OpenMouseM916.Core
             {
                 _changed = changed;
                 _debounce.Tick += (s, e) => { _debounce.Stop(); _changed(); };
-                CreateHandle(new CreateParams { Caption = "OpenMouseM916.DeviceWatcher" });
+                CreateHandle(new CreateParams { Caption = "BetterRedragonKing4KPro.DeviceWatcher" });
             }
             protected override void WndProc(ref Message m)
             {

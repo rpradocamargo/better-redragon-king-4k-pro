@@ -7,9 +7,9 @@ using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using System.Windows.Input;
 using System.Windows.Threading;
-using OpenMouseM916.Hid;
+using BetterRedragonKing4KPro.Hid;
 
-namespace OpenMouseM916.Core
+namespace BetterRedragonKing4KPro.Core
 {
     public abstract class Observable : INotifyPropertyChanged
     {
@@ -137,7 +137,7 @@ namespace OpenMouseM916.Core
             _page == "performance" ? "DPI stages, polling rate and lift-off distance — saved straight to the mouse's onboard memory." :
             _page == "buttons" ? "Remap the six buttons. Changes are written to the mouse and work on any PC." :
             _page == "advanced" ? "Sensor and switch tuning. Every change is read back from the mouse to confirm it stuck." :
-            _page == "settings" ? "How OpenMouse behaves on this PC." :
+            _page == "settings" ? "How Better Redragon behaves on this PC." :
             "Live status read directly from your mouse over native HID.";
 
         public ICommand SetActiveStageCommand { get; }
@@ -158,7 +158,7 @@ namespace OpenMouseM916.Core
             Status == LinkStatus.Searching ? "Looking for your mouse…" : "Connect your K1ng M916 Pro 4K";
         public string NoDeviceHint =>
             Status == LinkStatus.Asleep ? "The receiver is connected. Move the mouse or click a button to wake it — values below are the last ones read." :
-            "Plug in the USB-C cable or the 2.4 GHz receiver. OpenMouse picks it up automatically.";
+            "Plug in the USB-C cable or the 2.4 GHz receiver. Better Redragon picks it up automatically.";
         public string StatusText =>
             Status == LinkStatus.Online ? "Connected" : Status == LinkStatus.Asleep ? "Asleep" : Status == LinkStatus.Disconnected ? "Not connected" : "Searching…";
         public string StatusColor => Status == LinkStatus.Online ? "#5EE38A" : Status == LinkStatus.Asleep ? "#FFB84C" : "#FF5C5C";

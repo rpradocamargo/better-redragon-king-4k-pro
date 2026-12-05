@@ -2,7 +2,7 @@ using System;
 using System.Windows;
 using System.Windows.Media;
 
-namespace OpenMouseM916.Views
+namespace BetterRedragonKing4KPro.Views
 {
     /// <summary>Circular progress ring (battery gauge).</summary>
     public sealed class Ring : FrameworkElement

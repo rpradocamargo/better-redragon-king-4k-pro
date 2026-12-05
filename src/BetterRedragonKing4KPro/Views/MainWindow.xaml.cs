@@ -7,9 +7,9 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Threading;
-using OpenMouseM916.Core;
+using BetterRedragonKing4KPro.Core;
 
-namespace OpenMouseM916.Views
+namespace BetterRedragonKing4KPro.Views
 {
     public partial class MainWindow : Window
     {

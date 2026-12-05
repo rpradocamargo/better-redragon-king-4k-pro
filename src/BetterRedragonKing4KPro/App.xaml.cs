@@ -4,17 +4,17 @@ using System.Runtime;
 using System.Threading;
 using System.Windows;
 using System.Windows.Forms;
-using OpenMouseM916.Core;
-using OpenMouseM916.Views;
+using BetterRedragonKing4KPro.Core;
+using BetterRedragonKing4KPro.Views;
 using Application = System.Windows.Application;
 
-namespace OpenMouseM916
+namespace BetterRedragonKing4KPro
 {
     public partial class App : Application
     {
-        private const string MutexName = "OpenMouseM916.SingleInstance";
-        private const string ShowEventName = "OpenMouseM916.ShowWindow";
-        private const string QuitEventName = "OpenMouseM916.Quit";
+        private const string MutexName = "BetterRedragonKing4KPro.SingleInstance";
+        private const string ShowEventName = "BetterRedragonKing4KPro.ShowWindow";
+        private const string QuitEventName = "BetterRedragonKing4KPro.Quit";
 
         private Mutex _mutex;
         private EventWaitHandle _showEvent, _quitEvent;
@@ -47,7 +47,7 @@ namespace OpenMouseM916
             _mutex = new Mutex(true, MutexName, out bool first);
             if (!first && (shouldInstall || Has("uninstall")))
             {
-                // A new download (or the uninstaller) while OpenMouse runs: ask the running copy to quit, then take over.
+                // A new download (or the uninstaller) while the app runs: ask the running copy to quit, then take over.
                 try { using (var ev = EventWaitHandle.OpenExisting(QuitEventName)) ev.Set(); } catch { }
                 try { first = _mutex.WaitOne(TimeSpan.FromSeconds(6)); } catch (AbandonedMutexException) { first = true; }
             }
@@ -62,7 +62,7 @@ namespace OpenMouseM916
             if (Has("uninstall"))
             {
                 Installer.Uninstall();
-                System.Windows.MessageBox.Show("OpenMouse M916 was removed. Your mouse keeps every setting in its own memory.", Installer.AppName,
+                System.Windows.MessageBox.Show("Better Redragon King 4K Pro Software was removed. Your mouse keeps every setting in its own memory.", Installer.AppName,
                     MessageBoxButton.OK, MessageBoxImage.Information);
                 Shutdown();
                 return;
@@ -124,7 +124,7 @@ namespace OpenMouseM916
             }) { IsBackground = true, Name = "quit-listener" }.Start();
 
             if (Has("welcome"))
-                _tray.ShowNotification("OpenMouse is ready", "Installed for your account and set to start with Windows. Find it in the tray next to the clock.");
+                _tray.ShowNotification("Better Redragon is ready", "Installed for your account and set to start with Windows. Find it in the tray next to the clock.");
 
             int shot = Array.FindIndex(e.Args, a => a.Equals("--screenshot", StringComparison.OrdinalIgnoreCase));
             if (shot >= 0 && shot + 1 < e.Args.Length) { CaptureScreenshots(e.Args[shot + 1]); return; }
@@ -252,7 +252,7 @@ namespace OpenMouseM916
                     if (!_settings.TrayHintShown && !_quitting)
                     {
                         _settings.TrayHintShown = true; _settings.Save();
-                        _tray.ShowNotification("Still running in the tray", "OpenMouse keeps watching your battery. Right-click the tray icon to quit.");
+                        _tray.ShowNotification("Still running in the tray", "Better Redragon keeps watching your battery. Right-click the tray icon to quit.");
                     }
                     Trim();
                 };

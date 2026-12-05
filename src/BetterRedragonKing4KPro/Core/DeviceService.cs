@@ -4,10 +4,10 @@ using System.Diagnostics;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using OpenMouseM916.Hid;
-using ConnectionKind = OpenMouseM916.Hid.ConnectionKind;
+using BetterRedragonKing4KPro.Hid;
+using ConnectionKind = BetterRedragonKing4KPro.Hid.ConnectionKind;
 
-namespace OpenMouseM916.Core
+namespace BetterRedragonKing4KPro.Core
 {
     public enum LinkStatus { Searching, Disconnected, Asleep, Online }
 

@@ -3,20 +3,20 @@ using System.Diagnostics;
 using System.IO;
 using Microsoft.Win32;
 
-namespace OpenMouseM916.Core
+namespace BetterRedragonKing4KPro.Core
 {
     /// <summary>
-    /// Per-user, no-admin "install": the single exe copies itself to %LOCALAPPDATA%\Programs\OpenMouseM916,
+    /// Per-user, no-admin "install": the single exe copies itself to %LOCALAPPDATA%\Programs\BetterRedragonKing4KPro,
     /// adds a Start-menu shortcut, an Apps &amp; features entry and the sign-in autostart.
     /// Running a newer download later simply replaces the installed copy.
     /// </summary>
     public static class Installer
     {
-        public const string AppName = "OpenMouse M916";
-        private const string UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\OpenMouseM916";
+        public const string AppName = "Better Redragon King 4K Pro Software";
+        private const string UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\BetterRedragonKing4KPro";
 
-        public static string InstallDir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "OpenMouseM916");
-        public static string InstalledExe => Path.Combine(InstallDir, "OpenMouseM916.exe");
+        public static string InstallDir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "BetterRedragonKing4KPro");
+        public static string InstalledExe => Path.Combine(InstallDir, "BetterRedragonKing4KPro.exe");
         private static string ShortcutPath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), AppName + ".lnk");
 
         public static bool IsRunningInstalled => string.Equals(Path.GetFullPath(AppSettings.ExePath), Path.GetFullPath(InstalledExe), StringComparison.OrdinalIgnoreCase);
@@ -24,6 +24,7 @@ namespace OpenMouseM916.Core
         /// <summary>Copies this exe into place and registers it. Returns the installed exe path.</summary>
         public static string Install()
         {
+            RemoveLegacyOpenMouse();
             Directory.CreateDirectory(InstallDir);
             string src = AppSettings.ExePath;
             CopyWithRetry(src, InstalledExe);
@@ -38,11 +39,11 @@ namespace OpenMouseM916.Core
                     var ver = typeof(Installer).Assembly.GetName().Version.ToString(3);
                     k.SetValue("DisplayName", AppName);
                     k.SetValue("DisplayVersion", ver);
-                    k.SetValue("Publisher", "OpenMouse (open source)");
+                    k.SetValue("Publisher", "Better Redragon (open source)");
                     k.SetValue("DisplayIcon", InstalledExe);
                     k.SetValue("InstallLocation", InstallDir);
                     k.SetValue("UninstallString", $"\"{InstalledExe}\" --uninstall");
-                    k.SetValue("URLInfoAbout", "https://github.com/rpradocamargo/openmouse-m916-desktop");
+                    k.SetValue("URLInfoAbout", "https://github.com/rpradocamargo/better-redragon-king-4k-pro");
                     k.SetValue("NoModify", 1, RegistryValueKind.DWord);
                     k.SetValue("NoRepair", 1, RegistryValueKind.DWord);
                     k.SetValue("EstimatedSize", (int)(new FileInfo(InstalledExe).Length / 1024), RegistryValueKind.DWord);
@@ -64,6 +65,47 @@ namespace OpenMouseM916.Core
                 { CreateNoWindow = true, UseShellExecute = false, WindowStyle = ProcessWindowStyle.Hidden });
             }
             catch { }
+        }
+
+        /// <summary>v1.0.0 shipped as "OpenMouse M916": stop it, carry its settings over, and remove it.</summary>
+        private static void RemoveLegacyOpenMouse()
+        {
+            const string legacy = "Open" + "MouseM916"; // kept split so renames never touch it
+            try
+            {
+                using (var ev = System.Threading.EventWaitHandle.OpenExisting(legacy + ".Quit")) ev.Set();
+                System.Threading.Thread.Sleep(1500);
+            }
+            catch { /* not running */ }
+            foreach (var p in Process.GetProcessesByName(legacy)) { try { p.Kill(); p.WaitForExit(2000); } catch { } }
+
+            string appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
+            string oldSettings = Path.Combine(appData, legacy, "settings.ini");
+            string newSettings = Path.Combine(appData, "BetterRedragonKing4KPro", "settings.ini");
+            try
+            {
+                if (File.Exists(oldSettings) && !File.Exists(newSettings))
+                {
+                    Directory.CreateDirectory(Path.GetDirectoryName(newSettings));
+                    File.Copy(oldSettings, newSettings);
+                }
+                if (File.Exists(oldSettings)) Directory.Delete(Path.GetDirectoryName(oldSettings), true);
+            }
+            catch { }
+
+            try
+            {
+                using (var k = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run", true))
+                    k?.DeleteValue(legacy, false);
+            }
+            catch { }
+            try { Registry.CurrentUser.DeleteSubKeyTree(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\" + legacy, false); } catch { }
+            try { File.Delete(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "Open" + "Mouse M916.lnk")); } catch { }
+            string oldDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", legacy);
+            for (int i = 0; i < 10 && Directory.Exists(oldDir); i++)
+            {
+                try { Directory.Delete(oldDir, true); } catch { System.Threading.Thread.Sleep(300); }
+            }
         }
 
         private static void CopyWithRetry(string from, string to)

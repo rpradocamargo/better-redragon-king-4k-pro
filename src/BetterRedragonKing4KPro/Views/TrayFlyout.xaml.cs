@@ -3,9 +3,9 @@ using System.ComponentModel;
 using System.Windows;
 using System.Windows.Forms;
 using System.Windows.Media.Animation;
-using OpenMouseM916.Core;
+using BetterRedragonKing4KPro.Core;
 
-namespace OpenMouseM916.Views
+namespace BetterRedragonKing4KPro.Views
 {
     public partial class TrayFlyout : Window
     {

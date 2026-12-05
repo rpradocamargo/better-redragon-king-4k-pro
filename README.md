@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/logo.png" width="96" alt="OpenMouse logo">
+  <img src="docs/logo.png" width="96" alt="Better Redragon logo">
 </p>
 
-<h1 align="center">OpenMouse for K1ng M916 Pro 4K</h1>
+<h1 align="center">Better Redragon King 4K Pro Software</h1>
 
 <p align="center">
   A tiny, open-source Windows app that replaces the official Redragon software for the <b>Redragon K1ng M916 Pro 4K</b>.<br>
@@ -20,9 +20,9 @@
 ## Why
 
 The official Redragon driver is heavy, slow and noticeably drags the PC down while it runs. The mouse keeps every
-setting in its **own onboard memory**, so a driver only has to talk to it now and then. OpenMouse does exactly that:
+setting in its **own onboard memory**, so a driver only has to talk to it now and then. Better Redragon does exactly that:
 
-| | Redragon software | OpenMouse |
+| | Redragon software | Better Redragon |
 |---|---|---|
 | Download | ~100 MB+ installer | **one ~350 KB exe** |
 | Runtime needed | bundled | none (.NET Framework 4.8 ships with Windows 10/11) |
@@ -55,13 +55,13 @@ setting in its **own onboard memory**, so a driver only has to talk to it now an
 
 ## Install
 
-1. Download **`OpenMouseM916.exe`** from the [latest release](../../releases/latest).
-2. Run it. On first launch it installs itself **for your user only** into `%LOCALAPPDATA%\Programs\OpenMouseM916`,
+1. Download **`BetterRedragonKing4KPro.exe`** from the [latest release](../../releases/latest).
+2. Run it. On first launch it installs itself **for your user only** into `%LOCALAPPDATA%\Programs\BetterRedragonKing4KPro`,
    adds a Start-menu shortcut and an *Apps & features* entry, and turns on *Start with Windows*.
 3. Uninstall the Redragon software (or at least stop it from starting with Windows), so two apps don't talk to the mouse at once.
 
 **Updating:** download the new exe and run it. It replaces the installed copy and restarts.
-**Uninstalling:** *Settings → Apps → Installed apps → OpenMouse M916 → Uninstall*. The mouse keeps all its settings.
+**Uninstalling:** *Settings → Apps → Installed apps → Better Redragon King 4K Pro Software → Uninstall*. The mouse keeps all its settings.
 
 > Windows SmartScreen may warn about an unsigned app the first time ("More info → Run anyway").
 > The exe is built by GitHub Actions from this repository, and each release ships a SHA-256 checksum.
@@ -88,14 +88,14 @@ The M916 Pro 4K uses the Pulsar/VGN-style **"report 8"** configuration protocol 
 Commands used: `0x01` identify, `0x03` host-control on/off, `0x04` battery, `0x07`/`0x08` flash write/read,
 `0x12` firmware version. Every access is wrapped in host-control mode and released right after, so normal tracking is unaffected.
 
-The protocol was ported from the hardware-verified driver in the
+The protocol was ported from the hardware-verified driver in the earlier OpenMouse project: the
 [OpenMouse web app](https://github.com/rpradocamargo/openmouse-m916-test) and the
 [OpenMouse bridge](https://github.com/rpradocamargo/openmouse-bridge-m916-test).
 
 ### Project layout
 
 ```
-src/OpenMouseM916/
+src/BetterRedragonKing4KPro/
   Hid/HidNative.cs       Win32 HID (SetupAPI + overlapped ReadFile/WriteFile), no third-party libs
   Hid/M916Device.cs      protocol: packets, flash map, encoders, read/verify/write
   Core/DeviceService.cs  single worker thread, hot-plug, sleep detection, background polling
@@ -109,8 +109,8 @@ src/OpenMouseM916/
 Requires the .NET SDK (any recent version; it builds the `net48` target with reference assemblies from NuGet).
 
 ```powershell
-dotnet build src/OpenMouseM916/OpenMouseM916.csproj -c Release -o publish
-publish\OpenMouseM916.exe --portable
+dotnet build src/BetterRedragonKing4KPro/BetterRedragonKing4KPro.csproj -c Release -o publish
+publish\BetterRedragonKing4KPro.exe --portable
 ```
 
 ## Disclaimer

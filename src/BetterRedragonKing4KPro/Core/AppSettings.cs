@@ -3,15 +3,15 @@ using System.Collections.Generic;
 using System.IO;
 using Microsoft.Win32;
 
-namespace OpenMouseM916.Core
+namespace BetterRedragonKing4KPro.Core
 {
-    /// <summary>Tiny key=value settings file in %APPDATA%\OpenMouseM916.</summary>
+    /// <summary>Tiny key=value settings file in %APPDATA%\BetterRedragonKing4KPro.</summary>
     public sealed class AppSettings
     {
-        private static readonly string Dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "OpenMouseM916");
+        private static readonly string Dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "BetterRedragonKing4KPro");
         private static readonly string FilePath = Path.Combine(Dir, "settings.ini");
         private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
-        private const string RunName = "OpenMouseM916";
+        private const string RunName = "BetterRedragonKing4KPro";
 
         public bool LowBatteryAlert { get; set; } = true;
         public int LowBatteryThreshold { get; set; } = 20;

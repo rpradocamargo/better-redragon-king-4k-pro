@@ -5,7 +5,7 @@ using System.Runtime.InteropServices;
 using System.Threading;
 using Microsoft.Win32.SafeHandles;
 
-namespace OpenMouseM916.Hid
+namespace BetterRedragonKing4KPro.Hid
 {
     /// <summary>One HID top-level collection as Windows exposes it (each has its own device path).</summary>
     public sealed class HidDeviceInfo

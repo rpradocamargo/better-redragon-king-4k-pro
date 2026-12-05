@@ -40,9 +40,11 @@ namespace BetterRedragonKing4KPro
             System.Windows.FrameworkElement.LanguageProperty.OverrideMetadata(typeof(System.Windows.FrameworkElement),
                 new System.Windows.FrameworkPropertyMetadata(System.Windows.Markup.XmlLanguage.GetLanguage(en.IetfLanguageTag)));
             bool Has(string flag) => e.Args.Any(a => a.Equals("--" + flag, StringComparison.OrdinalIgnoreCase) || a.Equals("/" + flag, StringComparison.OrdinalIgnoreCase));
-            bool startInTray = Has("tray");
+            // Store build: Windows installs and removes the package, and starts it at sign-in through its StartupTask.
+            bool packaged = Packaging.IsPackaged;
+            bool startInTray = Has("tray") || Packaging.LaunchedAtStartup();
             bool screenshot = Has("screenshot");
-            bool shouldInstall = !Has("portable") && !screenshot && !Has("uninstall") && !Installer.IsRunningInstalled;
+            bool shouldInstall = !packaged && !Has("portable") && !screenshot && !Has("uninstall") && !Installer.IsRunningInstalled;
 
             _mutex = new Mutex(true, MutexName, out bool first);
             if (!first && (shouldInstall || Has("uninstall")))
@@ -59,7 +61,7 @@ namespace BetterRedragonKing4KPro
                 return;
             }
 
-            if (Has("uninstall"))
+            if (Has("uninstall") && !packaged)
             {
                 Installer.Uninstall();
                 System.Windows.MessageBox.Show("Better Redragon King 4K Pro Software was removed. Your mouse keeps every setting in its own memory.", Installer.AppName,

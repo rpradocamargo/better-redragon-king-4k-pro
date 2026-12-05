@@ -10,7 +10,7 @@
     <RootNamespace>BetterRedragonKing4KPro</RootNamespace>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>1.3.0</Version>
+    <Version>1.4.0</Version>
     <Product>Better Redragon King 4K Pro Software</Product>
     <Description>Lightweight open-source control app for the Redragon K1ng M916 Pro 4K</Description>
     <Copyright>MIT License</Copyright>
@@ -26,6 +26,8 @@
     <Resource Include="Assets\app.ico" />
     <Resource Include="Assets\logo.png" />
     <Reference Include="Microsoft.CSharp" />
+    <!-- WinRT StartupTask/AppInstance for the Store (MSIX) build; reference-only, nothing extra ships. -->
+    <PackageReference Include="Microsoft.Windows.SDK.Contracts" Version="10.0.19041.2" />
   </ItemGroup>
 
 </Project>

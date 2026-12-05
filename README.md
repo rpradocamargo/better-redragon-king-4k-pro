@@ -73,6 +73,9 @@ Better Redragon is free and open source. If it helped you, you can
 
 > Windows SmartScreen may warn about an unsigned app the first time ("More info → Run anyway").
 > The exe is built by GitHub Actions from this repository, and each release ships a SHA-256 checksum.
+> Release builds are moving to free code signing: see the [code signing policy](CODE_SIGNING.md).
+
+Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
 
 Command-line switches: `--tray` (start hidden), `--portable` (run without installing), `--uninstall`.
 

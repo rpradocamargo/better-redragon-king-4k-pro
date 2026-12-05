@@ -82,10 +82,11 @@ namespace BetterRedragonKing4KPro.Core
         {
             get
             {
+                if (Packaging.IsPackaged) return Packaging.StartupEnabled;
                 using (var k = Registry.CurrentUser.OpenSubKey(RunKey))
                     return k?.GetValue(RunName) is string v && v.IndexOf(ExePath, StringComparison.OrdinalIgnoreCase) >= 0;
             }
-            set => SetStartWithWindows(value, ExePath);
+            set { if (Packaging.IsPackaged) Packaging.SetStartup(value); else SetStartWithWindows(value, ExePath); }
         }
 
         public static void SetStartWithWindows(bool enabled, string exe)

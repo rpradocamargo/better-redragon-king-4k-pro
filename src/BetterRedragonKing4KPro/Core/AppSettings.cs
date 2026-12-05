@@ -22,6 +22,7 @@ namespace BetterRedragonKing4KPro.Core
         public bool TrayHintShown { get; set; }
         public int LastBattery { get; set; } = -1;
         public long LastBatteryTicks { get; set; }
+        public string Theme { get; set; } = "System";
 
         public static AppSettings Load()
         {
@@ -44,6 +45,7 @@ namespace BetterRedragonKing4KPro.Core
                 s.TrayHintShown = Bool(d, nameof(TrayHintShown), s.TrayHintShown);
                 s.LastBattery = Int(d, nameof(LastBattery), s.LastBattery);
                 s.LastBatteryTicks = d.TryGetValue(nameof(LastBatteryTicks), out var t) && long.TryParse(t, out var tl) ? tl : 0;
+                if (d.TryGetValue(nameof(Theme), out var th)) s.Theme = th;
             }
             catch { }
             return s;
@@ -65,6 +67,7 @@ namespace BetterRedragonKing4KPro.Core
                     $"{nameof(TrayHintShown)}={TrayHintShown}",
                     $"{nameof(LastBattery)}={LastBattery}",
                     $"{nameof(LastBatteryTicks)}={LastBatteryTicks}",
+                    $"{nameof(Theme)}={Theme}",
                 });
             }
             catch { }

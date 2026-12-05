@@ -22,20 +22,33 @@ namespace BetterRedragonKing4KPro.Core
         public event Action RefreshRequested;
         public event Action QuitRequested;
         public event Action DevicesChanged;
+        public event Action DonateRequested;
+
+        private ContextMenuStrip _menu;
+
+        /// <summary>Matches the right-click menu to the app theme.</summary>
+        public void SetDark(bool dark)
+        {
+            if (_menu == null) return;
+            _menu.Renderer = new MenuRenderer(dark);
+            foreach (ToolStripItem i in _menu.Items) i.ForeColor = dark ? Color.FromArgb(255, 255, 255) : Color.FromArgb(27, 27, 27);
+        }
 
         public TrayIcon()
         {
             _icon = new NotifyIcon { Text = "Better Redragon King 4K Pro", Visible = false };
-            var menu = new ContextMenuStrip { Renderer = new DarkMenuRenderer(), ShowImageMargin = false, ShowCheckMargin = true, Font = new Font("Segoe UI", 9.5f) };
+            var menu = new ContextMenuStrip { Renderer = new MenuRenderer(true), ShowImageMargin = false, ShowCheckMargin = true, Font = new Font("Segoe UI", 9.5f) };
             menu.Items.Add("Open Better Redragon", null, (s, e) => OpenRequested?.Invoke());
             menu.Items.Add("Refresh now", null, (s, e) => RefreshRequested?.Invoke());
             var autostart = new ToolStripMenuItem("Start with Windows") { CheckOnClick = true };
             autostart.Click += (s, e) => { try { AppSettings.StartWithWindows = autostart.Checked; } catch { } };
             menu.Items.Add(autostart);
             menu.Items.Add(new ToolStripSeparator());
+            menu.Items.Add("Donate…", null, (s, e) => DonateRequested?.Invoke());
             menu.Items.Add("Quit", null, (s, e) => QuitRequested?.Invoke());
             menu.Opening += (s, e) => autostart.Checked = AppSettings.StartWithWindows;
-            foreach (ToolStripItem i in menu.Items) { i.ForeColor = Color.FromArgb(235, 237, 240); i.Padding = new Padding(6, 5, 6, 5); }
+            foreach (ToolStripItem i in menu.Items) i.Padding = new Padding(6, 5, 6, 5);
+            _menu = menu;
             _icon.ContextMenuStrip = menu;
 
             _icon.MouseClick += (s, e) => { if (e.Button == MouseButtons.Left) LeftClick?.Invoke(); };
@@ -218,22 +231,33 @@ namespace BetterRedragonKing4KPro.Core
             }
         }
 
-        private sealed class DarkMenuRenderer : ToolStripProfessionalRenderer
+        private sealed class MenuRenderer : ToolStripProfessionalRenderer
         {
-            public DarkMenuRenderer() : base(new DarkColors()) { RoundedEdges = true; }
-            protected override void OnRenderItemText(ToolStripItemTextRenderEventArgs e) { e.TextColor = Color.FromArgb(235, 237, 240); base.OnRenderItemText(e); }
+            private readonly bool _dark;
+            public MenuRenderer(bool dark) : base(new MenuColors(dark)) { _dark = dark; RoundedEdges = true; }
+            protected override void OnRenderItemText(ToolStripItemTextRenderEventArgs e)
+            {
+                e.TextColor = _dark ? Color.FromArgb(255, 255, 255) : Color.FromArgb(27, 27, 27);
+                base.OnRenderItemText(e);
+            }
             protected override void OnRenderItemCheck(ToolStripItemImageRenderEventArgs e)
             {
                 var g = e.Graphics; g.SmoothingMode = SmoothingMode.AntiAlias;
                 var r = e.ImageRectangle;
-                using (var pen = new Pen(Color.FromArgb(94, 227, 138), 2f))
+                using (var pen = new Pen(_dark ? Color.FromArgb(94, 227, 138) : Color.FromArgb(15, 123, 63), 2f))
                     g.DrawLines(pen, new[] { new PointF(r.Left + 3, r.Top + r.Height / 2f), new PointF(r.Left + r.Width / 2.4f, r.Bottom - 4), new PointF(r.Right - 3, r.Top + 4) });
             }
         }
 
-        private sealed class DarkColors : ProfessionalColorTable
+        private sealed class MenuColors : ProfessionalColorTable
         {
-            private static readonly Color Bg = Color.FromArgb(24, 25, 28), Hover = Color.FromArgb(40, 42, 47), Border = Color.FromArgb(48, 50, 56);
+            private readonly Color Bg, Hover, Border;
+            public MenuColors(bool dark)
+            {
+                Bg = dark ? Color.FromArgb(44, 44, 44) : Color.FromArgb(249, 249, 249);
+                Hover = dark ? Color.FromArgb(56, 56, 56) : Color.FromArgb(234, 234, 234);
+                Border = dark ? Color.FromArgb(61, 61, 61) : Color.FromArgb(224, 224, 224);
+            }
             public override Color ToolStripDropDownBackground => Bg;
             public override Color ImageMarginGradientBegin => Bg;
             public override Color ImageMarginGradientMiddle => Bg;

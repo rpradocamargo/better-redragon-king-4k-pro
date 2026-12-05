@@ -95,7 +95,14 @@ namespace BetterRedragonKing4KPro
             _vm = new MainViewModel(_service, _settings);
             _vm.TrayStyleChanged += () => _tray.Update(_service.Current, _settings.TrayShowsPercent, LastKnownBattery);
 
+            // Theme: saved choice (default = follow Windows). --theme light|dark overrides it for screenshots.
+            int th = Array.FindIndex(e.Args, a => a.Equals("--theme", StringComparison.OrdinalIgnoreCase));
+            ThemeManager.Changed += () => { _vm.OnThemeChanged(); _tray?.SetDark(ThemeManager.IsDark); };
+            ThemeManager.Apply(th >= 0 && th + 1 < e.Args.Length ? ThemeManager.Parse(e.Args[th + 1]) : ThemeManager.Parse(_settings.Theme));
+
             _tray = new TrayIcon();
+            _tray.SetDark(ThemeManager.IsDark);
+            _tray.DonateRequested += () => { try { System.Diagnostics.Process.Start(_vm.DonateUrl); } catch { } };
             _tray.LeftClick += ToggleFlyout;
             _tray.DoubleClick += ShowMainWindow;
             _tray.OpenRequested += ShowMainWindow;

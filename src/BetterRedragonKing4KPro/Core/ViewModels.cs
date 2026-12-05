@@ -161,7 +161,9 @@ namespace BetterRedragonKing4KPro.Core
             "Plug in the USB-C cable or the 2.4 GHz receiver. Better Redragon picks it up automatically.";
         public string StatusText =>
             Status == LinkStatus.Online ? "Connected" : Status == LinkStatus.Asleep ? "Asleep" : Status == LinkStatus.Disconnected ? "Not connected" : "Searching…";
-        public string StatusColor => Status == LinkStatus.Online ? "#5EE38A" : Status == LinkStatus.Asleep ? "#FFB84C" : "#FF5C5C";
+        public string StatusColor => ThemeManager.IsDark
+            ? (Status == LinkStatus.Online ? "#5EE38A" : Status == LinkStatus.Asleep ? "#FCE100" : "#FF99A4")
+            : (Status == LinkStatus.Online ? "#0F7B3F" : Status == LinkStatus.Asleep ? "#9D5D00" : "#C42B1C");
         public string Message => _snap?.Message;
         private ConnectionKind? Conn => _snap?.Connection ?? _snap?.State?.Connection;
         public bool HasConnection => Conn.HasValue;
@@ -195,7 +197,12 @@ namespace BetterRedragonKing4KPro.Core
         public string BatteryStateText => !BatteryPercent.HasValue ? "Unknown" : !BatteryIsLive ? "Last known" : Charging ? "Charging" : IsWireless ? "On battery" : "Discharging";
         public string BatteryColor
         {
-            get { var c = TrayIcon.LevelColor(BatteryPercent, Charging); return $"#{c.R:X2}{c.G:X2}{c.B:X2}"; }
+            get
+            {
+                if (ThemeManager.IsDark) { var c = TrayIcon.LevelColor(BatteryPercent, Charging); return $"#{c.R:X2}{c.G:X2}{c.B:X2}"; }
+                int? p = BatteryPercent;
+                return Charging ? "#0F7B3F" : !p.HasValue ? "#8A8A8A" : p <= 15 ? "#C42B1C" : p <= 30 ? "#9D5D00" : "#0F7B3F";
+            }
         }
 
         public int Dpi => _snap?.State?.Dpi ?? 0;
@@ -364,6 +371,28 @@ namespace BetterRedragonKing4KPro.Core
             set { _settings.BackgroundIntervalSeconds = value; _svc.BackgroundIntervalSeconds = value; _settings.Save(); Raise(); }
         }
         public event Action TrayStyleChanged;
+
+        public List<Option> ThemeOptions { get; } = new List<Option>
+        {
+            new Option { Value = "System", Label = "Use system setting" },
+            new Option { Value = "Light", Label = "Light" },
+            new Option { Value = "Dark", Label = "Dark" },
+        };
+        public string Theme
+        {
+            get => ThemeManager.Mode.ToString();
+            set
+            {
+                var mode = ThemeManager.Parse(value);
+                _settings.Theme = mode.ToString(); _settings.Save();
+                ThemeManager.Apply(mode);
+                Raise();
+            }
+        }
+        /// <summary>Theme switched (by the user or by Windows): re-evaluate the colours computed in code.</summary>
+        public void OnThemeChanged() { Raise(nameof(StatusColor)); Raise(nameof(BatteryColor)); Raise(nameof(Theme)); }
+
+        public string DonateUrl => "https://www.paypal.com/donate/?hosted_button_id=7V8NP5HAPYMB6";
         public string Version => "v" + typeof(MainViewModel).Assembly.GetName().Version.ToString(3);
 
         // ------------------------------------------------------------------ sync

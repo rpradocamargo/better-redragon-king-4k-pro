@@ -6,6 +6,7 @@ using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
+using System.Windows.Shell;
 using System.Windows.Threading;
 using BetterRedragonKing4KPro.Core;
 
@@ -77,23 +78,7 @@ namespace BetterRedragonKing4KPro.Views
             }
         }
 
-        /// <summary>Windows 11: dark frame, rounded corners and Mica-tinted backdrop where available.</summary>
-        private void ApplyWindowEffects()
-        {
-            try
-            {
-                var hwnd = new WindowInteropHelper(this).Handle;
-                int on = 1;
-                DwmSetWindowAttribute(hwnd, 20 /*DWMWA_USE_IMMERSIVE_DARK_MODE*/, ref on, sizeof(int));
-                int round = 2; // DWMWCP_ROUND
-                DwmSetWindowAttribute(hwnd, 33 /*DWMWA_WINDOW_CORNER_PREFERENCE*/, ref round, sizeof(int));
-                int border = 0x002C2725; // COLORREF (BGR) of #25272C
-                DwmSetWindowAttribute(hwnd, 34 /*DWMWA_BORDER_COLOR*/, ref border, sizeof(int));
-            }
-            catch { /* older Windows: plain frame */ }
-        }
-
-        [DllImport("dwmapi.dll")]
-        private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int value, int size);
+        /// <summary>Windows 11: themed frame and rounded corners.</summary>
+        private void ApplyWindowEffects() => ThemeManager.ApplyFrame(this);
     }
 }

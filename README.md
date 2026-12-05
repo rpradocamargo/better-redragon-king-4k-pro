@@ -46,12 +46,20 @@ setting in its **own onboard memory**, so a driver only has to talk to it now an
 - **Advanced:** click debounce (0–15 ms), Motion Sync, angle snapping, ripple control, high-performance mode and the sleep timer.
 - **Verified writes.** Every change is read back from the mouse's flash and reported if it didn't stick.
 - **Remembers the last battery reading**, so the tray stays useful while the mouse sleeps.
+- **Windows 11 Fluent look, light and dark.** Follows the Windows app mode by default; pick Light or Dark in *Settings → Appearance*.
 
 | Performance | Buttons |
 |---|---|
 | <img src="docs/screenshots/performance.png" alt="Performance"> | <img src="docs/screenshots/buttons.png" alt="Buttons"> |
 | **Advanced** | **Tray flyout** |
 | <img src="docs/screenshots/advanced.png" alt="Advanced"> | <img src="docs/screenshots/tray-flyout.png" width="380" alt="Tray flyout"> |
+| **Light mode** | **Settings** |
+| <img src="docs/screenshots/overview-light.png" alt="Overview in light mode"> | <img src="docs/screenshots/settings.png" alt="Settings"> |
+
+## Support
+
+Better Redragon is free and open source. If it helped you, you can
+[**donate with PayPal**](https://www.paypal.com/donate/?hosted_button_id=7V8NP5HAPYMB6). The app also has a *Donate* button in the sidebar and the tray menu.
 
 ## Install
 

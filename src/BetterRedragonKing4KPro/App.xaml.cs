@@ -150,6 +150,7 @@ namespace BetterRedragonKing4KPro
         private void CaptureScreenshots(string dir)
         {
             System.IO.Directory.CreateDirectory(dir);
+            Views.MainWindow.PageAnimations = false;
             ShowMainWindow();
             var timer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(3) };
             timer.Tick += (s, e) =>

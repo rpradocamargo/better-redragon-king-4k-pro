@@ -14,6 +14,9 @@ namespace BetterRedragonKing4KPro.Views
 {
     public partial class MainWindow : Window
     {
+        /// <summary>Off in screenshot mode, where pages are captured the instant they switch.</summary>
+        public static bool PageAnimations { get; set; } = true;
+
         private readonly MainViewModel _vm;
         private readonly DispatcherTimer _toastTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(2.6) };
 
@@ -33,6 +36,17 @@ namespace BetterRedragonKing4KPro.Views
         private void OnVmChanged(object s, PropertyChangedEventArgs e)
         {
             if (string.IsNullOrEmpty(e.PropertyName) || e.PropertyName == nameof(MainViewModel.BatteryFraction)) UpdateMiniBattery();
+            if (e.PropertyName == nameof(MainViewModel.Page)) AnimatePageIn();
+        }
+
+        /// <summary>New page settles in: a short fade with a 6 px rise, eased out. Skipped when Windows animations are off.</summary>
+        private void AnimatePageIn()
+        {
+            PageScroller.ScrollToTop();
+            if (!SystemParameters.ClientAreaAnimation || !PageAnimations) return;
+            var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
+            PageHost.BeginAnimation(OpacityProperty, new DoubleAnimation(0.0, 1.0, TimeSpan.FromMilliseconds(180)) { EasingFunction = ease });
+            PageShift.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(6, 0, TimeSpan.FromMilliseconds(220)) { EasingFunction = ease });
         }
 
         private void UpdateMiniBattery()

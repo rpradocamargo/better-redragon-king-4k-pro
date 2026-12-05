@@ -158,7 +158,7 @@ namespace BetterRedragonKing4KPro.Core
             Status == LinkStatus.Searching ? "Looking for your mouse…" : "Connect your K1ng M916 Pro 4K";
         public string NoDeviceHint =>
             Status == LinkStatus.Asleep ? "The receiver is connected. Move the mouse or click a button to wake it — values below are the last ones read." :
-            "Plug in the USB-C cable or the 2.4 GHz receiver. Better Redragon picks it up automatically.";
+            "Plug in the USB-C cable or the 2.4 GHz receiver. It shows up here on its own.";
         public string StatusText =>
             Status == LinkStatus.Online ? "Connected" : Status == LinkStatus.Asleep ? "Asleep" : Status == LinkStatus.Disconnected ? "Not connected" : "Searching…";
         public string StatusColor => ThemeManager.IsDark
@@ -374,7 +374,7 @@ namespace BetterRedragonKing4KPro.Core
 
         public List<Option> ThemeOptions { get; } = new List<Option>
         {
-            new Option { Value = "System", Label = "Use system setting" },
+            new Option { Value = "System", Label = "System" },
             new Option { Value = "Light", Label = "Light" },
             new Option { Value = "Dark", Label = "Dark" },
         };
@@ -390,7 +390,7 @@ namespace BetterRedragonKing4KPro.Core
             }
         }
         /// <summary>Theme switched (by the user or by Windows): re-evaluate the colours computed in code.</summary>
-        public void OnThemeChanged() { Raise(nameof(StatusColor)); Raise(nameof(BatteryColor)); Raise(nameof(Theme)); }
+        public void OnThemeChanged() { Raise(nameof(StatusColor)); Raise(nameof(BatteryColor)); Raise(nameof(HeaderHintColor)); Raise(nameof(Theme)); }
 
         public string DonateUrl => "https://www.paypal.com/donate/?hosted_button_id=7V8NP5HAPYMB6";
         public string Version => "v" + typeof(MainViewModel).Assembly.GetName().Version.ToString(3);
@@ -431,10 +431,30 @@ namespace BetterRedragonKing4KPro.Core
             foreach (var s in Stages) s.IsEnabled = s.Index < _stageCount;
         }
 
+        private int _pendingWrites;
+        public bool IsSaving => _pendingWrites > 0;
+
         private async void Write(Action<M916Device> op, Action<MouseState> apply, string ok)
         {
-            string err = await _svc.Apply(op, apply);
-            Toast?.Invoke(err ?? ok, err != null);
+            _pendingWrites++; RaiseHeader();
+            string err;
+            try { err = await _svc.Apply(op, apply); }
+            finally { _pendingWrites--; RaiseHeader(); }
+            Toast?.Invoke(err == null ? ok : "Couldn't save that. " + err, err != null);
         }
+
+        private void RaiseHeader() { Raise(nameof(IsSaving)); Raise(nameof(HeaderHint)); Raise(nameof(ShowHeaderHint)); }
+
+        /// <summary>One calm line in the page header: what's happening right now, only when it matters.</summary>
+        public string HeaderHint =>
+            IsSaving ? "Saving to the mouse…" :
+            Status == LinkStatus.Asleep ? "Mouse is asleep. Move it to wake it" :
+            Status == LinkStatus.Disconnected ? "Plug in the cable or the 2.4 GHz receiver" :
+            Status == LinkStatus.Searching ? "Looking for your mouse…" : null;
+        public bool ShowHeaderHint => HeaderHint != null;
+        public string HeaderHintColor => IsSaving ? (ThemeManager.IsDark ? "#9DFFFFFF" : "#8A000000") : StatusColor;
+        public string MaxPollingShort => HasState ? "max " + _snap.State.MaxPollingHz.ToString("N0") + " Hz" : "";
+        public string MouseFirmwareText => HasState ? (_snap.State.MouseFirmware ?? "—") : "—";
+        public string ReceiverFirmwareText => HasState && IsWireless ? (_snap.State.DongleFirmware ?? "—") : "—";
     }
 }

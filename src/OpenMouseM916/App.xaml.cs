@@ -33,6 +33,12 @@ namespace OpenMouseM916
         protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
+            // The UI is English: keep number formatting consistent with it (3,100 DPI, 1,000 Hz).
+            var en = System.Globalization.CultureInfo.GetCultureInfo("en-US");
+            System.Globalization.CultureInfo.DefaultThreadCurrentCulture = en;
+            Thread.CurrentThread.CurrentCulture = en;
+            System.Windows.FrameworkElement.LanguageProperty.OverrideMetadata(typeof(System.Windows.FrameworkElement),
+                new System.Windows.FrameworkPropertyMetadata(System.Windows.Markup.XmlLanguage.GetLanguage(en.IetfLanguageTag)));
             bool Has(string flag) => e.Args.Any(a => a.Equals("--" + flag, StringComparison.OrdinalIgnoreCase) || a.Equals("/" + flag, StringComparison.OrdinalIgnoreCase));
             bool startInTray = Has("tray");
             bool screenshot = Has("screenshot");

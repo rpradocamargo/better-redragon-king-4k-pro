@@ -203,7 +203,7 @@ namespace OpenMouseM916.Core
         public string PollingText => HasState ? (_snap.State.PollingHz).ToString("N0") + " Hz" : "—";
         public string MaxPollingText => HasState ? "up to " + _snap.State.MaxPollingHz.ToString("N0") + " Hz on this link" : "";
         public string LiftOffText => _snap?.State?.LiftOff ?? "—";
-        public string FirmwareText => !HasState ? "—" : (_snap.State.MouseFirmware ?? "unavailable") + (IsWireless ? " · receiver " + (_snap.State.DongleFirmware ?? "n/a") : "");
+        public string FirmwareText => !HasState ? "—" : (_snap.State.MouseFirmware ?? "unavailable") + (IsWireless && _snap.State.DongleFirmware != null ? " · receiver " + _snap.State.DongleFirmware : "");
         public string StageSummary => HasState ? $"Stage {_snap.State.ActiveStage + 1} of {_snap.State.StageCount}" : "";
         public string DebounceText => HasState && _snap.State.DebounceMs.HasValue ? _snap.State.DebounceMs + " ms" : "—";
         public string SleepText => SleepOptions.FirstOrDefault(o => Equals(o.Value, SleepUnits))?.Label ?? "—";

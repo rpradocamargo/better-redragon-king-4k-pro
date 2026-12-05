@@ -135,6 +135,8 @@ namespace BetterRedragonKing4KPro
             if (Has("welcome"))
                 _tray.ShowNotification("Better Redragon is ready", "Installed for your account and set to start with Windows. Find it in the tray next to the clock.");
 
+            int sc = Array.FindIndex(e.Args, a => a.Equals("--shot-scale", StringComparison.OrdinalIgnoreCase));
+            if (sc >= 0 && sc + 1 < e.Args.Length && double.TryParse(e.Args[sc + 1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var k) && k > 0) _shotScale = k;
             int shot = Array.FindIndex(e.Args, a => a.Equals("--screenshot", StringComparison.OrdinalIgnoreCase));
             if (shot >= 0 && shot + 1 < e.Args.Length) { CaptureScreenshots(e.Args[shot + 1]); return; }
 
@@ -178,6 +180,8 @@ namespace BetterRedragonKing4KPro
             timer.Start();
         }
 
+        private double _shotScale = 1; // --shot-scale 2 renders Store-size (2x) screenshots
+
         private void Render(System.Windows.FrameworkElement el, string path)
         {
             el.UpdateLayout();
@@ -185,8 +189,8 @@ namespace BetterRedragonKing4KPro
             var dpi = System.Windows.Media.VisualTreeHelper.GetDpi(el);
             var m = el.Margin;
             double cw = el.ActualWidth + m.Left + m.Right, ch = el.ActualHeight + m.Top + m.Bottom;
-            int w = (int)Math.Ceiling(cw * dpi.DpiScaleX), h = (int)Math.Ceiling(ch * dpi.DpiScaleY);
-            var rtb = new System.Windows.Media.Imaging.RenderTargetBitmap(w, h, dpi.PixelsPerInchX, dpi.PixelsPerInchY, System.Windows.Media.PixelFormats.Pbgra32);
+            int w = (int)Math.Ceiling(cw * dpi.DpiScaleX * _shotScale), h = (int)Math.Ceiling(ch * dpi.DpiScaleY * _shotScale);
+            var rtb = new System.Windows.Media.Imaging.RenderTargetBitmap(w, h, dpi.PixelsPerInchX * _shotScale, dpi.PixelsPerInchY * _shotScale, System.Windows.Media.PixelFormats.Pbgra32);
             var dv = new System.Windows.Media.DrawingVisual();
             using (var dc = dv.RenderOpen())
                 dc.DrawRectangle((m.Left > 0 ? new System.Windows.Media.VisualBrush(el) : new System.Windows.Media.VisualBrush(el) { Viewbox = new System.Windows.Rect(0, 0, el.ActualWidth, el.ActualHeight), ViewboxUnits = System.Windows.Media.BrushMappingMode.Absolute }), null, new System.Windows.Rect(m.Left, m.Top, el.ActualWidth, el.ActualHeight));

@@ -12,7 +12,7 @@ namespace BetterRedragonKing4KPro.Core
     /// </summary>
     public static class Installer
     {
-        public const string AppName = "Better Redragon King Pro 4K Software";
+        public const string AppName = "Better Redragon King Pro 4K";
         private const string UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\BetterRedragonKing4KPro";
 
         public static string InstallDir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "BetterRedragonKing4KPro");
@@ -31,8 +31,9 @@ namespace BetterRedragonKing4KPro.Core
             string cfg = src + ".config";
             if (File.Exists(cfg)) CopyWithRetry(cfg, InstalledExe + ".config");
 
-            // Up to v1.4.0 the app was called "... King 4K Pro Software": drop that shortcut.
-            try { File.Delete(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "Better Redragon King 4K Pro Software.lnk")); } catch { }
+            // Older versions used other names: drop their shortcuts.
+            foreach (var old in new[] { "Better Redragon King 4K Pro Software.lnk", "Better Redragon King Pro 4K Software.lnk" })
+                try { File.Delete(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), old)); } catch { }
             TryCreateShortcut(ShortcutPath, InstalledExe);
             try
             {

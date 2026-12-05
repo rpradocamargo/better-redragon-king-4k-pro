@@ -2,7 +2,7 @@
   <img src="docs/logo.png" width="96" alt="Better Redragon logo">
 </p>
 
-<h1 align="center">Better Redragon King Pro 4K Software</h1>
+<h1 align="center">Better Redragon King Pro 4K</h1>
 
 <p align="center">
   A tiny, open-source Windows app that replaces the official Redragon software for the <b>Redragon K1ng M916 Pro 4K</b>.<br>
@@ -69,7 +69,7 @@ Better Redragon is free and open source. If it helped you, you can
 3. Uninstall the Redragon software (or at least stop it from starting with Windows), so two apps don't talk to the mouse at once.
 
 **Updating:** download the new exe and run it. It replaces the installed copy and restarts.
-**Uninstalling:** *Settings → Apps → Installed apps → Better Redragon King Pro 4K Software → Uninstall*. The mouse keeps all its settings.
+**Uninstalling:** *Settings → Apps → Installed apps → Better Redragon King Pro 4K → Uninstall*. The mouse keeps all its settings.
 
 > Windows SmartScreen may warn about an unsigned app the first time ("More info → Run anyway").
 > The exe is built by GitHub Actions from this repository, and each release ships a SHA-256 checksum.
